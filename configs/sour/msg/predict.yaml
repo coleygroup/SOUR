@@ -1,0 +1,10 @@
+# SOUR-base and SOUR-full on the msg test split (Section 4.4, Appendix C.3).
+dataset_root: data/msg_all
+cache: data/compact/msg/test
+mist: checkpoints/mist_msg_sour.ckpt
+glacier: checkpoints/glacier_msg.ckpt
+decoder: checkpoints/sour_decoder_midtrained_msg
+correction: checkpoints/sour_decoder_posttrained_msg
+generation: {num_beams: 50, max_new_tokens: 256, batch_size: 4}
+refinement: {rounds: 1, parents: 8, num_beams: 8, max_new_tokens: 192, batch_size: 16, queries_per_chunk: 64}
+ranking: {w_spec: 0.2, w_fp: 2.0, b_rev: 0.0, pool_size: 50}

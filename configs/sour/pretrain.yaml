@@ -1,0 +1,25 @@
+# Decoder pre-training on D_mol with exact fingerprints (Eq. 7).
+seed: 42
+tokenizer: datamol-io/safe-gpt
+model: {n_layer: 16, n_embd: 1024, n_head: 16, n_inner: 4096, dropout: 0.1}
+data:
+  train_files: data/safe/d_mol/*.parquet
+  shuffle_buffer: 10000
+training:
+  output_dir: runs/sour/decoder_pretrained
+  max_steps: 500000
+  per_device_train_batch_size: 40
+  global_batch_size: 1920
+  learning_rate: 3.0e-4
+  warmup_steps: 50000
+  lr_scheduler_type: cosine
+  weight_decay: 0.0
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-8
+  max_grad_norm: 1.0
+  bf16: true
+  dataloader_num_workers: 8
+  logging_steps: 100
+  save_steps: 10000
+  save_total_limit: 3

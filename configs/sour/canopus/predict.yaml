@@ -1,0 +1,10 @@
+# SOUR-base and SOUR-full on the canopus test split (Section 4.4, Appendix C.3).
+dataset_root: data/canopus_all
+cache: data/compact/canopus/test
+mist: checkpoints/mist_canopus_sour.ckpt
+glacier: checkpoints/glacier_canopus.ckpt
+decoder: checkpoints/sour_decoder_midtrained_canopus
+correction: checkpoints/sour_decoder_posttrained_canopus
+generation: {num_beams: 50, max_new_tokens: 256, batch_size: 4}
+refinement: {rounds: 1, parents: 8, num_beams: 8, max_new_tokens: 192, batch_size: 16, queries_per_chunk: 64}
+ranking: {w_spec: 0.5, w_fp: 0.5, b_rev: -0.05, pool_size: 50}

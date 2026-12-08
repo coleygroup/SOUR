@@ -1,0 +1,60 @@
+seed: 20260913
+model:
+  hidden_size: 1024
+  peak_attn_layers: 4
+  num_heads: 16
+  refine_layers: 4
+  spectra_dropout: 0.1
+  pairwise_featurization: true
+  no_diffs: true
+  form_embedder: pos-cos
+  output_size: 4096
+loss:
+  cosine_weight: 0.0
+  tanimoto_weight: 1.0
+  iterative_weight: 0.0
+augmentation:
+  spectrum_probability: 1.0
+  peak_drop_probability: 0.7
+  intensity_jitter_std: 0.0
+optimizer:
+  name: adam
+  learning_rate: 2.0e-05
+  weight_decay: 1.0e-07
+  warmup_steps: 400
+  fused: true
+data:
+  dataset_name: canopus_all
+  allow_test_conditioning: true
+  training_sources:
+  - name: pseudolabels
+    source_type: pseudolabel
+    cache: data/sour/canopus/pseudolabels
+    batch_size: 24
+    seed_offset: 0
+    shuffle_rows: true
+  - name: real_train
+    source_type: real
+    cache: data/compact/canopus/train
+    batch_size: 1
+    seed_offset: 17
+  validation_source:
+    cache: data/compact/canopus/val
+    batch_size: 256
+  num_workers: 2
+  prefetch_factor: 4
+train:
+  initialize_from: runs/mist/canopus/phase1/best.pt
+  initialize_state: ema_model
+  max_steps: 400
+  lr_schedule_total_steps: 4000
+  global_batch_size: 100
+  gradient_clip_norm: 5.0
+  precision: fp32
+  ema_decay: 0.980610206399524
+  validate_every: 100
+  checkpoint_every: 400
+  log_every: 25
+  output_dir: runs/mist/canopus/phase2
+  compile: false
+  retain_endpoint_checkpoint: true

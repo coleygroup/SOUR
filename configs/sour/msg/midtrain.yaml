@@ -1,0 +1,26 @@
+# Mid-training on D_mid with fingerprints perturbed by the msg MIST^SOUR error model (Eq. 9, rho = 0.2).
+seed: 42
+tokenizer: checkpoints/sour_decoder_pretrained
+model: {init: checkpoints/sour_decoder_pretrained}
+perturbation: {error_model: msg, rho: 0.2}
+data:
+  train_files: data/safe/d_mid/*.parquet
+  shuffle_buffer: 10000
+training:
+  output_dir: runs/sour/decoder_midtrained_msg
+  max_steps: 78125
+  per_device_train_batch_size: 32
+  global_batch_size: 1280
+  learning_rate: 3.0e-5
+  warmup_steps: 2000
+  lr_scheduler_type: cosine
+  weight_decay: 0.0
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-8
+  max_grad_norm: 1.0
+  bf16: true
+  dataloader_num_workers: 8
+  logging_steps: 100
+  save_steps: 5000
+  save_total_limit: 3

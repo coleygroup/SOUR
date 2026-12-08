@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sour"
+version = "1.0.0"
+description = "SOUR: scaling synthetic data for small-molecule structure elucidation via train- and test-time guidance"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE.md" }
+keywords = ["mass-spectrometry", "metabolomics", "structure-elucidation", "synthetic-data"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+  "h5py",
+  "huggingface_hub",
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "pyyaml",
+  "rdkit",
+  "safe-mol",
+  "safetensors",
+  "torch>=2.7",
+  "transformers>=4.52",
+]
+
+[project.urls]
+Repository = "https://github.com/coleygroup/SOUR"
+MIST = "https://github.com/coleygroup/MIST"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+mist-download = "mist.download:main"
+mist-glacier-predict = "mist.glacier.predict:main"
+mist-train = "mist.train_scaled:main"
+mist-evaluate = "mist.evaluate_scaled:main"
+mist-predict-fingerprints = "mist.data.input_signal:main"
+sour-download = "sour.download:main"
+sour-build-library = "sour.encoder.library:main"
+sour-retrieve-queries = "sour.encoder.retrieval:main"
+sour-retrieve-neighbors = "sour.encoder.neighbors:main"
+sour-simulate = "sour.encoder.simulate:main"
+sour-pseudolabel = "sour.encoder.pseudolabel:main"
+sour-fit-error-model = "sour.decoder.error_model:main"
+sour-train-decoder = "sour.decoder.train:main"
+sour-build-pairs = "sour.decoder.pairs:main"
+sour-train-correction = "sour.decoder.train_correction:main"
+sour-predict = "sour.inference.predict:main"
+sour-evaluate = "sour.metrics:main"
+
+[tool.setuptools]
+license-files = ["LICENSE.md", "NOTICE.md", "LICENSES/*.txt"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mist = ["artifacts.json"]
+sour = ["artifacts.json", "decoder/error_models/*.npz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

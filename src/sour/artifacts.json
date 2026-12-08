@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "artifacts": {
+    "msg-sour-query": {
+      "description": "MassSpecGym Phase 1 query-conditioned synthetic spectra",
+      "filename": "msg_sour_query.tar.gz",
+      "url": null,
+      "sha256": "febd0ff9ffdf215fccd6a0129a58e5c29c7ea45c65d7e7ce185a9e6d9f4bb43f"
+    },
+    "msg-sour-neighbors": {
+      "description": "MassSpecGym Phase 1 training-neighbor synthetic spectra",
+      "filename": "msg_sour_neighbors.tar.gz",
+      "url": null,
+      "sha256": "7943253c85c4aaf2ea7d359a73e92b646221a3e64055ec37bf38130d6a47e3c3"
+    },
+    "msg-sour-pseudolabels": {
+      "description": "MassSpecGym Phase 2 pseudo-labeled query spectra",
+      "filename": "msg_sour_pseudolabels.tar.gz",
+      "url": null,
+      "sha256": "53876050e1a77085bada5a9427d2a847f2bcde7ee164d1082fdd60a4f8da6cb5"
+    },
+    "msg-mist-sour": {
+      "description": "MassSpecGym MIST^SOUR encoder checkpoint",
+      "filename": "mist_msg_sour.ckpt",
+      "url": null,
+      "sha256": "386ec7ca68d52372c4f038a244c9252cbf008760381979570bf720f0b3ab22af"
+    },
+    "canopus-sour-query": {
+      "description": "NPLIB1 (CANOPUS) Phase 1 query-conditioned synthetic spectra",
+      "filename": "canopus_sour_query.tar.gz",
+      "url": null,
+      "sha256": "92f16ac070eb1f1382559ef117fd7a97f0177ecf5bee3460305342a491be56d0"
+    },
+    "canopus-sour-neighbors": {
+      "description": "NPLIB1 (CANOPUS) Phase 1 training-neighbor synthetic spectra",
+      "filename": "canopus_sour_neighbors.tar.gz",
+      "url": null,
+      "sha256": "5cdeee1182c3dbd862e4ebce775be34f5d485769df70ffc024ae5de28568019f"
+    },
+    "canopus-sour-pseudolabels": {
+      "description": "NPLIB1 (CANOPUS) Phase 2 pseudo-labeled query spectra",
+      "filename": "canopus_sour_pseudolabels.tar.gz",
+      "url": null,
+      "sha256": "36803e3e4b48dd413b1ccadfe9c4e9e1bcc19168197a0bafb6d3b6105d706513"
+    },
+    "canopus-mist-sour": {
+      "description": "NPLIB1 (CANOPUS) MIST^SOUR encoder checkpoint",
+      "filename": "mist_canopus_sour.ckpt",
+      "url": null,
+      "sha256": "78a81efd6688adcb2ed4cd8502c16bfb78f320fd013e562698f3e4ab79665d8c"
+    },
+    "decoder-pretrained": {
+      "description": "SOUR decoder after pre-training",
+      "filename": "sour_decoder_pretrained.tar.gz",
+      "url": null,
+      "sha256": "ea130e58fe1b15599f16b4ff8e6ef37b4332ca715fb9d5cc0460bbc6c48dc98a"
+    },
+    "msg-decoder-midtrained": {
+      "description": "SOUR decoder mid-trained with the MassSpecGym MIST^SOUR error model",
+      "filename": "sour_decoder_midtrained_msg.tar.gz",
+      "url": null,
+      "sha256": "7b7fa26fca7ac93e29c6f2cbe3af224b24b8bba901a1f124da4d7ff979b36303"
+    },
+    "msg-decoder-posttrained": {
+      "description": "SOUR decoder with MassSpecGym correction blocks",
+      "filename": "sour_decoder_posttrained_msg.tar.gz",
+      "url": null,
+      "sha256": "1eb1d0114c34dcdfd9d90eb625e71c4cc6828e93e10898b27e68f7021424a35c"
+    },
+    "canopus-decoder-midtrained": {
+      "description": "SOUR decoder mid-trained with the NPLIB1 (CANOPUS) MIST^SOUR error model",
+      "filename": "sour_decoder_midtrained_canopus.tar.gz",
+      "url": null,
+      "sha256": "2ad71affb1d12cd58187f0d4e33c9a1a776675e0d8e1a6833e8a5037c18d8843"
+    },
+    "canopus-decoder-posttrained": {
+      "description": "SOUR decoder with NPLIB1 (CANOPUS) correction blocks",
+      "filename": "sour_decoder_posttrained_canopus.tar.gz",
+      "url": null,
+      "sha256": "f1eae439edc208b66518e80393b4c05b9513ecdd75560c250a6a9ff08712303b"
+    }
+  }
+}

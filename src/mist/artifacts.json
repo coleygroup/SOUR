@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "artifacts": {
+    "msg-source": {
+      "description": "MassSpecGym processed spectra, formula assignments, labels and splits",
+      "filename": "msg_all.tar.gz",
+      "url": "https://zenodo.org/records/24964821/files/msg_all.tar.gz",
+      "sha256": "f8665e6a3be019ddb6adaa5f87bc670634d4bb5965fdd3e583bd81918008463c",
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "msg-compact": {
+      "description": "MassSpecGym portable training, validation and test feature caches",
+      "filename": "msg_compact.tar.gz",
+      "url": "https://zenodo.org/records/24964821/files/msg_compact.tar.gz",
+      "sha256": "a19e657a802cf5869d97b3486c7ce41021cba9c9a6279818e5d186307e3e7a35",
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "msg-synthetic": {
+      "description": "MassSpecGym GLACIER synthetic training features (refined 4M molecules)",
+      "files": [
+        {
+          "filename": "msg_synthetic_1of7.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/msg_synthetic_1of7.tar.gz",
+          "sha256": "d7a3f63dbcbfea37288a476a7070cc85e63088ee69d7d07c6144c114daf89a4f"
+        },
+        {
+          "filename": "msg_synthetic_2of7.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/msg_synthetic_2of7.tar.gz",
+          "sha256": "91356d22316c955a90d49ae2a51058429ad6357593b349155bd4b5164b9ef77b"
+        },
+        {
+          "filename": "msg_synthetic_3of7.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/msg_synthetic_3of7.tar.gz",
+          "sha256": "5fa9a03a8f04bc459c97457fbcf8ee5b09d50f95ec80cd5f9ae16beabc626c02"
+        },
+        {
+          "filename": "msg_synthetic_4of7.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/msg_synthetic_4of7.tar.gz",
+          "sha256": "5a29a8571581f364640cce0b702efe0834f527c2f53f00fb519264846a23a2ee"
+        },
+        {
+          "filename": "msg_synthetic_5of7.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/msg_synthetic_5of7.tar.gz",
+          "sha256": "6927740a017e47c84015a4e8c92b6c0b1b0591fbf31ac63269c50517af87dd79"
+        },
+        {
+          "filename": "msg_synthetic_6of7.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/msg_synthetic_6of7.tar.gz",
+          "sha256": "5f865fcdf6a4712fba08dd839ea2c9113e25db1c60e6e8f2cd4ed79fe27496c1"
+        },
+        {
+          "filename": "msg_synthetic_7of7.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/msg_synthetic_7of7.tar.gz",
+          "sha256": "eb0294f505858e7945e3f5d351e7df2bbcf220da2bfecf1c036ea99d7e2c7a5f"
+        }
+      ],
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "msg-noaug": {
+      "description": "MIST MassSpecGym real-only EMA checkpoint",
+      "filename": "mist_msg_noaug.ckpt",
+      "url": "https://zenodo.org/records/24964821/files/mist_msg_noaug.ckpt",
+      "sha256": "97859f2de0b7d73098a1196888b49e9ea2c2da86a1381eadab8cc01ea15c6447",
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "msg-aug": {
+      "description": "MIST MassSpecGym synthetic-augmented EMA checkpoint",
+      "filename": "mist_msg_aug.ckpt",
+      "url": "https://zenodo.org/records/24964821/files/mist_msg_aug.ckpt",
+      "sha256": "9f251d772f68315ba6fe2dc75a3b2e1ec477d3f41ffbeaf5143749157b67b177",
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "msg-glacier": {
+      "description": "GLACIER MassSpecGym checkpoint",
+      "filename": "glacier_msg.ckpt",
+      "url": "https://zenodo.org/records/24964821/files/glacier_msg.ckpt",
+      "sha256": "f43322c71802eafd1fe35886598df9b95649c9074a24d5fb5b84733159ea8fdb",
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "canopus-source": {
+      "description": "CANOPUS processed spectra, formula assignments, labels and splits",
+      "filename": "canopus_all.tar.gz",
+      "url": "https://zenodo.org/records/24964821/files/canopus_all.tar.gz",
+      "sha256": "32bbe0206c80583feadea4f3b02db2115c74dc62fa030a8deba516b03d27d484",
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "canopus-compact": {
+      "description": "CANOPUS portable training, validation and test feature caches",
+      "filename": "canopus_compact.tar.gz",
+      "url": "https://zenodo.org/records/24964821/files/canopus_compact.tar.gz",
+      "sha256": "a0f37bf096dccff22c706532c5ddbf841145f28a98173414fbf9f76b5d34dcb8",
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "canopus-synthetic": {
+      "description": "CANOPUS GLACIER synthetic training features (random 2M molecules)",
+      "files": [
+        {
+          "filename": "canopus_synthetic_1of4.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/canopus_synthetic_1of4.tar.gz",
+          "sha256": "8e170028189fb0affe987bdb3497a50aebac3d087056bd93c34f0f93f5cce142"
+        },
+        {
+          "filename": "canopus_synthetic_2of4.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/canopus_synthetic_2of4.tar.gz",
+          "sha256": "ac18c5355602f67fc08719d03f44090e5b72f35dfa63d3b5c2d13e2ddda07970"
+        },
+        {
+          "filename": "canopus_synthetic_3of4.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/canopus_synthetic_3of4.tar.gz",
+          "sha256": "6c4ba882119747bb64c0516eb9ca4719f6ffae390718feca4dc78d28d4101231"
+        },
+        {
+          "filename": "canopus_synthetic_4of4.tar.gz",
+          "url": "https://zenodo.org/records/24964821/files/canopus_synthetic_4of4.tar.gz",
+          "sha256": "5004500e8dc4a0da8a516744a552dc4e57dc61ec8d5621ebe94b84c49e014fd2"
+        }
+      ],
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "canopus-noaug": {
+      "description": "MIST CANOPUS real-only EMA checkpoint",
+      "filename": "mist_canopus_noaug.ckpt",
+      "url": "https://zenodo.org/records/24964821/files/mist_canopus_noaug.ckpt",
+      "sha256": "ff1f6897ca3b77eeed5ee17efc46ede61f80db0579bf028fffb85b86cb07752c",
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "canopus-aug": {
+      "description": "MIST CANOPUS synthetic-augmented EMA checkpoint",
+      "filename": "mist_canopus_aug.ckpt",
+      "url": "https://zenodo.org/records/24964821/files/mist_canopus_aug.ckpt",
+      "sha256": "9fc6e6764938caff0033996ebc87b76b4e8e31d5a0368df42fa732c9f91f3195",
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    },
+    "canopus-glacier": {
+      "description": "GLACIER CANOPUS checkpoint",
+      "filename": "glacier_canopus.ckpt",
+      "url": "https://zenodo.org/records/24964821/files/glacier_canopus.ckpt",
+      "sha256": "0d6d9e13a40f29e12e13f7502ff6e8d9e02fb5039c82cb1663faa183532d623f",
+      "zenodo_doi": "10.5281/zenodo.24964821"
+    }
+  }
+}
