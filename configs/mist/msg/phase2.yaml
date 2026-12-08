@@ -44,7 +44,7 @@ data:
   num_workers: 2
   prefetch_factor: 4
 train:
-  initialize_from: runs/mist/msg/phase1/best.pt
+  initialize_from: checkpoints/mist_msg_sour_phase1.ckpt
   initialize_state: ema_model
   max_steps: 500
   lr_schedule_total_steps: 4000

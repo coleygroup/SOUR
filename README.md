@@ -192,8 +192,11 @@ connectivity, and removes held-out structures. It writes mass-sorted shards to `
 bash scripts/03_build_synthetic.sh
 ```
 
-Runs query retrieval (Eq. 2), training-neighbor retrieval (Eq. 1) and GLACIER simulation. It writes MIST synthetic
-caches to `data/sour/{msg,canopus}/{query,neighbors}`.
+Runs query retrieval (Eq. 2), training-neighbor retrieval (Eq. 1) and GLACIER simulation. It writes the query
+retrieval to `data/sour/{msg,canopus}/retrieval` and the MIST synthetic caches to
+`data/sour/{msg,canopus}/{query,neighbors}`. Each synthetic row records its source molecule and simulation
+conditions: `molecule.npy` indexes the SMILES, InChIKey and formula in `molecules.h5`, and `condition.npy` indexes
+the adduct, instrument and collision energy in `conditions.tsv`.
 
 ### 4. Train MIST<sup>SOUR</sup>
 
@@ -201,9 +204,15 @@ caches to `data/sour/{msg,canopus}/{query,neighbors}`.
 bash scripts/04_train_mist.sh
 ```
 
-Runs Phase 1 training, Phase 2 pseudo-labeling and Phase 2 training, and copies the final encoder to
-`checkpoints/mist_{msg,canopus}_sour.ckpt`. It then calibrates the threshold on validation and evaluates on test
-with `mist-evaluate`.
+Runs Phase 1 training, Phase 2 pseudo-labeling and Phase 2 training. The validation-selected Phase 1 EMA and the
+final Phase 2 EMA are copied to `checkpoints/mist_{msg,canopus}_sour_phase1.ckpt` and
+`checkpoints/mist_{msg,canopus}_sour.ckpt`. The script then calibrates the threshold on validation and evaluates
+on test with `mist-evaluate`. To skip Phase 1 and start from the released Phase 1 encoders (Phase 2 then needs only
+the query retrieval of step 3):
+
+```bash
+bash scripts/04_train_mist.sh phase2
+```
 
 ### 5. Decoder corpora
 
@@ -246,7 +255,9 @@ sour-evaluate --predictions results/canopus_full.jsonl --test-cache data/compact
 
 ## Data and checkpoints
 
-`sour-download --list` shows the SOUR artifacts; `sour-download <name>` downloads one and verifies its SHA-256.
+The SOUR synthetic data and checkpoints are released on Zenodo
+([DOI: 10.5281/zenodo.24985233](https://doi.org/10.5281/zenodo.24985233)). `sour-download --list` shows them;
+`sour-download <name>` downloads one and verifies its SHA-256.
 Processed spectra, compact caches, and the MIST No-aug. and GLACIER checkpoints come from the
 [coleygroup/MIST](https://github.com/coleygroup/MIST) release
 ([DOI: 10.5281/zenodo.24964821](https://doi.org/10.5281/zenodo.24964821)) via `mist-download`.
@@ -255,8 +266,8 @@ Processed spectra, compact caches, and the MIST No-aug. and GLACIER checkpoints 
 |---|---|
 | `{msg,canopus}-sour-query` | Phase 1 query-conditioned synthetic spectra (2,538,635 / 7,654,065) |
 | `{msg,canopus}-sour-neighbors` | Phase 1 training-neighbor synthetic spectra (2,461,365 / 5,551,565) |
-| `{msg,canopus}-sour-pseudolabels` | Phase 2 pseudo-labeled query spectra (17,556 / 803) |
-| `{msg,canopus}-mist-sour` | MIST<sup>SOUR</sup> encoder checkpoints |
+| `{msg,canopus}-mist-sour-phase1` | MIST<sup>SOUR</sup> encoders after Phase 1 |
+| `{msg,canopus}-mist-sour` | MIST<sup>SOUR</sup> encoders after Phase 2, used for SOUR inference |
 | `decoder-pretrained` | SOUR decoder after pre-training |
 | `{msg,canopus}-decoder-midtrained` | SOUR decoder after mid-training |
 | `{msg,canopus}-decoder-posttrained` | SOUR decoder with correction blocks |
