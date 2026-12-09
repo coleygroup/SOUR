@@ -1,7 +1,7 @@
 # SOUR: Scaling Synthetic Data for Small Molecule Structure Elucidation via Train- and Test-Time Guidance
 
-This repository contains the code for *SOUR: Scaling Synthetic Data for Small Molecule Structure Elucidation via
-Train- and Test-Time Guidance*.
+This repository contains the code for [*SOUR: Scaling Synthetic Data for Small Molecule Structure Elucidation via
+Train- and Test-Time Guidance*](https://arxiv.org/abs/2612.12176).
 
 SOUR generates molecular structures from tandem mass spectra (MS/MS). Instead of adding random simulated spectra, it
 uses a forward simulator, GLACIER, to build synthetic data around the experimental spectra being interpreted.
@@ -284,7 +284,8 @@ MIT; see [LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.md).
 @article{liu2026sour,
   title   = {{SOUR}: Scaling Synthetic Data for Small Molecule Structure Elucidation via Train- and Test-Time Guidance},
   author  = {Liu, Hongxuan and Manjrekar, Mrunali and Wang, Runzhong and Coley, Connor W.},
-  journal = {arXiv preprint},
-  year    = {2026}
+  journal = {arXiv preprint arXiv:2612.12176},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.12176}
 }
 ```
